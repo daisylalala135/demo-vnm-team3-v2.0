@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+  <title>Vietnamobile • AI Custom Data (Mobile Prototype + AI Consultant)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand:#ff6a00; --momo:#a50064; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial; background:#fff7f0; }
+    .phone { width: 390px; border-radius: 34px; background:#fff; box-shadow: 0 20px 60px rgba(0,0,0,.15); overflow:hidden; border: 10px solid #111; }
+    .chip { padding:.25rem .6rem; border-radius:999px; background:#f3f4f6; font-size:12px; }
+    .chip.active { background: rgba(255,106,0,.12); color:var(--brand); font-weight:800; }
+    .btn { border-radius:16px; padding:0.9rem 1rem; font-weight:800; }
+    input[type=range] { accent-color: var(--brand); }
+    .kpi { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+    .kpi > div { background:#fff; border:1px solid #fde7d5; border-radius:14px; padding:.65rem .5rem; text-align:center; }
+    .kpi .val { font-weight:800; font-size:18px; color:var(--brand); }
+    .kpi .lbl { font-size:11px; color:#6b7280; }
+    .note { font-size:11px; color:#6b7280; }
+    .tag { font-size:10px; background:#fff7ed; color:#b45309; padding:.15rem .45rem; border-radius:999px; border:1px solid #fde68a; }
+    .pill { font-size:11px; background:#f3f4f6; color:#334155; padding:.25rem .55rem; border-radius:999px; border:1px solid #e5e7eb; }
+    .hint { font-size:11px; color:#475569; }
+    details summary { cursor: pointer; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+  <div class="phone">
+    <!-- Header (no logo), orange gradient -->
+    <div class="px-5 py-4 text-white flex items-center justify-between" style="background:linear-gradient(90deg, #ff6a00, #ff8a3d)">
+      <div>
+        <div class="text-[11px] opacity-90">AI Custom Data</div>
+        <div class="text-lg font-extrabold tracking-tight">Vietnamobile</div>
+      </div>
+      <span class="text-[10px] bg-white/15 px-2 py-1 rounded-lg">BETA</span>
+    </div>
+
+    <!-- Banner -->
+    <div class="px-5 py-4 bg-gradient-to-r from-orange-50 to-orange-100">
+      <div class="text-[11px] text-[color:var(--brand)] font-bold">AI CUSTOM DATA</div>
+      <div class="text-xl font-extrabold text-gray-900 leading-snug">Create Your Own Data Package</div>
+      <div class="mt-1 text-[12px] text-gray-600">Pick the apps you use. Pay only for what you need.</div>
+      <div class="mt-2 flex gap-2 flex-wrap">
+        <span class="tag">Weekly: 700₫/GB/day × 7</span>
+        <span class="tag">Monthly: 500₫/GB/day × 30</span>
+        <span class="tag">Student promos</span>
+      </div>
+    </div>
+
+    <div class="p-5 space-y-5">
+      <!-- Phone input -->
+      <div class="grid grid-cols-1 gap-2">
+        <label class="text-sm font-semibold">Vietnamobile number</label>
+        <input id="msisdn" placeholder="e.g., 09xx xxx xxx" class="w-full rounded-2xl border p-3 focus:outline-none focus:ring-2" style="border-color:#ffd0ad; box-shadow:0 0 0 2px rgba(255,106,0,.08)"/>
+        <div class="note">Continuing means you agree to credit data to this number after payment.</div>
+      </div>
+
+      <!-- Billing mode -->
+      <div class="flex items-center justify-between">
+        <div class="text-sm font-semibold">Billing mode</div>
+        <div class="flex gap-2">
+          <button id="weeklyTab" class="chip active">Weekly</button>
+          <button id="monthlyTab" class="chip">Monthly</button>
+        </div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="space-y-4">
+        <div>
+          <div class="flex justify-between text-sm"><span>TikTok</span><span><span id="tiktokVal">4</span> GB/day</span></div>
+          <input id="tiktok" type="range" min="0" max="10" value="4" class="w-full">
+        </div>
+        <div>
+          <div class="flex justify-between text-sm"><span>YouTube</span><span><span id="ytVal">8</span> GB/day</span></div>
+          <input id="youtube" type="range" min="0" max="30" value="8" class="w-full">
+        </div>
+        <div>
+          <div class="flex justify-between text-sm"><span>Facebook</span><span><span id="fbVal">3</span> GB/day</span></div>
+          <input id="facebook" type="range" min="0" max="15" value="3" class="w-full">
+        </div>
+        <div>
+          <div class="flex justify-between text-sm"><span>Instagram</span><span><span id="igVal">2</span> GB/day</span></div>
+          <input id="instagram" type="range" min="0" max="12" value="2" class="w-full">
+        </div>
+        <div>
+          <div class="flex justify-between text-sm"><span>Microsoft 365</span><span><span id="msVal">1</span> GB/day</span></div>
+          <input id="ms365" type="range" min="0" max="10" value="1" class="w-full">
+        </div>
+      </div>
+
+      <!-- Student -->
+      <div class="flex items-center gap-3 p-3 rounded-2xl" style="background:#fff3ea; border:1px solid #ffd8bf">
+        <input id="student" type="checkbox" class="w-4 h-4">
+        <label for="student" class="text-sm font-semibold">I am a student (5% off overall)</label>
+      </div>
+
+      <!-- KPI -->
+      <div class="kpi">
+        <div>
+          <div id="gbDay" class="val">0 GB/day</div>
+          <div class="lbl">Total GB/day</div>
+        </div>
+        <div>
+          <div id="gbWeek" class="val">0 GB/week</div>
+          <div class="lbl">Total GB/week</div>
+        </div>
+      </div>
+
+      <!-- AI Suggestion -->
+      <div class="rounded-2xl bg-gradient-to-r from-orange-100 to-orange-50 p-4 border border-orange-200">
+        <p class="text-sm font-extrabold text-gray-800">AI Suggestion</p>
+        <p id="aiSuggest" class="text-sm text-gray-700 mt-1">Calculating…</p>
+      </div>
+      
+      <!-- AI Consultant (interactive) -->
+      <div class="rounded-2xl border border-orange-200 p-4 bg-white">
+        <div class="flex items-center justify-between">
+          <p class="text-sm font-extrabold text-gray-800">AI Consultant</p>
+          <div class="text-[11px] hint">Tips from your sliders & history</div>
+        </div>
+        <ul id="aiTips" class="list-disc ml-5 mt-2 text-sm text-gray-700 space-y-1"></ul>
+        <div class="mt-3 flex gap-2">
+          <button id="optBtn" class="btn text-white text-sm" style="background:#a50064">Optimize Plan</button>
+          <button id="saveBtn" class="btn bg-gray-900 text-white text-sm">Save to History</button>
+        </div>
+        <details class="mt-3">
+          <summary class="text-sm font-semibold text-gray-800">View History (last 3)</summary>
+          <div id="historyWrap" class="mt-2 space-y-2"></div>
+        </details>
+      </div>
+
+
+      <!-- Price -->
+      <div class="rounded-2xl p-4 text-center" style="background:#fff3ea; border:1px solid #ffd8bf">
+        <div class="text-sm font-semibold text-gray-700">Estimated price per <span id="modeLabel">week</span> (after discounts)</div>
+        <div id="price" class="text-3xl font-extrabold" style="color:var(--brand)">0 ₫</div>
+        <div id="note" class="note mt-1"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="grid grid-cols-1 gap-3">
+        <button id="payBtn" class="btn text-white hover:opacity-95" style="background:var(--momo)">Pay with MoMo/ZaloPay</button>
+        <button id="linkBtn" class="btn bg-gray-900 text-white hover:bg-black">Vietnamobile API (demo)</button>
+      </div>
+
+      <div class="note text-center pb-4">
+        Mobile prototype — runs locally in your browser. Not a real product.
+      </div>
+    </div>
+  </div>
+
+<script>
+  // --- Pricing model ---
+  const RATE_WEEKLY = 700;   // VND per 1 GB per day, charged weekly
+  const RATE_MONTHLY = 500;  // VND per 1 GB per day, charged monthly
+  const VAT = 0.08;
+  let billing = 'weekly';
+
+  const el = (id)=>document.getElementById(id);
+  const sliders = ['tiktok','youtube','facebook','instagram','ms365'].map(el);
+  const labels = ['tiktokVal','ytVal','fbVal','igVal','msVal'].map(el);
+  const student = el('student');
+  const priceEl = el('price'); const note = el('note'); const modeLabel = el('modeLabel');
+  const aiSuggest = el('aiSuggest');
+
+  function fmt(n){ return n.toLocaleString('vi-VN'); }
+
+  function calc(){
+    const vals = sliders.map(s => +s.value);
+    labels.forEach((L, idx)=> L.textContent = vals[idx]);
+    const totalGBPerDay = vals.reduce((a,b)=>a+b,0);
+    const totalGBPerWeek = totalGBPerDay * 7;
+    el('gbDay').textContent  = totalGBPerDay + ' GB/day';
+    el('gbWeek').textContent = totalGBPerWeek + ' GB/week';
+
+    const days   = (billing==='weekly') ? 7 : 30;
+    const rate   = (billing==='weekly') ? RATE_WEEKLY : RATE_MONTHLY;
+    let base     = totalGBPerDay * days * rate;
+
+    if (student.checked) base *= 0.95;
+
+    const total = Math.round(base * (1+VAT));
+    priceEl.textContent = fmt(total) + ' ₫';
+    const notes = [];
+    notes.push(`Flat rate: ${rate}₫/GB/day × ${days}d`);
+    if (student.checked) notes.push('Student: -5% overall');
+    note.textContent = notes.join(' | ');
+
+    const modeTxt = (billing==='weekly') ? 'week' : 'month';
+    aiSuggest.textContent = `Current selection = ${fmt(total)} đ/${modeTxt}. Adjust sliders or toggle Student to optimize.`;
+
+    if (document.getElementById('aiTips')) {
+      if (typeof renderAiTips === 'function') renderAiTips();
+    }
+  }
+
+  function setBilling(mode){
+    billing = mode;
+    modeLabel.textContent = (mode==='weekly') ? 'week' : 'month';
+    el('weeklyTab').classList.toggle('active', mode==='weekly');
+    el('monthlyTab').classList.toggle('active', mode==='monthly');
+    calc();
+  }
+
+  el('weeklyTab').addEventListener('click', ()=>setBilling('weekly'));
+  el('monthlyTab').addEventListener('click', ()=>setBilling('monthly'));
+  [...sliders, student].forEach(s=> s.addEventListener('input', calc));
+  el('payBtn').addEventListener('click', ()=>{
+    const phone = el('msisdn').value.trim();
+    if(!phone){ alert('Please enter a Vietnamobile number.'); return; }
+    alert(`Demo MoMo: Payment successful for ${phone}. Data will be credited via Vietnamobile API.`);
+  });
+  el('linkBtn').addEventListener('click', ()=>{
+    alert('Demo Vietnamobile API: {{ createPackage, confirmPayment, creditData }}');
+  });
+
+  calc();
+</script>
+
+<script>
+  // --- AI Consultant logic ---
+  const aiTips = document.getElementById('aiTips');
+  const historyWrap = document.getElementById('historyWrap');
+  const optBtn = document.getElementById('optBtn');
+  const saveBtn = document.getElementById('saveBtn');
+
+  function getVals(){ return ['tiktok','youtube','facebook','instagram','ms365'].map(id => +document.getElementById(id).value); }
+
+  function renderAiTips(){
+    const vals = getVals();
+    const total = vals.reduce((a,b)=>a+b,0);
+    const shares = vals.map(v => total ? v/total : 0);
+    const apps = ['TikTok','YouTube','Facebook','Instagram','Microsoft 365'];
+    const tips = [];
+
+    const maxShare = Math.max(...shares);
+    const maxIdx = shares.indexOf(maxShare);
+    if (maxShare >= 0.6 && total >= 10){
+      tips.push(`Your ${apps[maxIdx]} is ${Math.round(maxShare*100)}% of daily data. Reduce it by 20% to cut weekly cost.`);
+    }
+
+    const mode = document.getElementById('modeLabel').textContent === 'week' ? 'weekly' : 'month';
+    if (total >= 20 && mode === 'weekly'){
+      tips.push('Heavy usage detected. Switch to Monthly for a lower per-GB price (500₫ vs 700₫).');
+    }
+
+    if (total < 6){
+      tips.push('Plan is light. Consider +1 GB/day to a favorite app — still affordable.');
+    }
+
+    if (!tips.length){
+      tips.push('Looks balanced for flat per-GB pricing. You’re good to go!');
+    }
+    if (aiTips){ aiTips.innerHTML = tips.map(t => `<li>${t}</li>`).join(''); }
+  }
+
+  function optimizePlan(){
+    let vals = getVals();
+    const total = vals.reduce((a,b)=>a+b,0);
+    const shares = vals.map(v => total ? v/total : 0);
+    const idx = shares.indexOf(Math.max(...shares));
+    if (shares[idx] > 0.6){
+      vals[idx] = Math.max(0, Math.round(vals[idx] * 0.8));
+    }
+    ['tiktok','youtube','facebook','instagram','ms365'].forEach((id, i)=>{
+      document.getElementById(id).value = vals[i]);
+    });
+    calc(); renderAiTips();
+  }
+
+  function saveHistory(){
+    if (!historyWrap) return;
+    const vals = getVals();
+    const totalGBPerDay = vals.reduce((a,b)=>a+b,0);
+    const priceText = document.getElementById('price').textContent.replace(' ₫','').replace(/\./g,'');
+    const price = parseInt(priceText || '0', 10);
+    const mode = document.getElementById('modeLabel').textContent;
+    const item = { ts: new Date().toISOString(), mode, vals, totalGBPerDay, price };
+    const hist = JSON.parse(localStorage.getItem('vnm_hist_flat')||'[]');
+    hist.unshift(item);
+    localStorage.setItem('vnm_hist_flat', JSON.stringify(hist.slice(0,3)));
+    renderHistory();
+  }
+
+  function renderHistory(){
+    if (!historyWrap) return;
+    const hist = JSON.parse(localStorage.getItem('vnm_hist_flat')||'[]');
+    if (!hist.length){
+      historyWrap.innerHTML = '<div class="hint">No history yet. Click “Save to History”.</div>';
+      return;
+    }
+    historyWrap.innerHTML = hist.map((h)=>{
+      const d = new Date(h.ts);
+      const label = d.toLocaleString();
+      const chips = ['TikTok','YouTube','Facebook','Instagram','M365'].map((n,i)=>`<span class="pill">${n}: ${h.vals[i]} GB/d</span>`).join(' ');
+      return `<div class="p-3 rounded-xl border border-gray-200">
+        <div class="text-[12px] text-gray-500">${label} • ${h.mode}</div>
+        <div class="text-sm font-semibold mt-1">Total: ${h.totalGBPerDay} GB/day • Price: ${h.price.toLocaleString('vi-VN')} ₫</div>
+        <div class="mt-1 flex flex-wrap gap-1">${chips}</div>
+      </div>`;
+    }).join('');
+  }
+
+  if (optBtn) optBtn.addEventListener('click', optimizePlan);
+  if (saveBtn) saveBtn.addEventListener('click', saveHistory);
+  renderHistory();
+  renderAiTips();
+</script>
+
+</body>
+</html>
